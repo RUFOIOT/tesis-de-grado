@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesis de Grado - Login</title>
+    <style>
+        :root {
+            --bg-dark: #12121e;
+            --card-bg: #1e1e2d;
+            --text-light: #e0e0e0;
+            --accent-main: #38ef7d; /* Neon Green */
+            --accent-blue: #00bcd4;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .login-box {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5), 0 0 10px var(--accent-blue);
+            width: 350px;
+            text-align: center;
+        }
+        .login-box h1 {
+            color: var(--accent-main);
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+        .login-box input, .login-box select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #444;
+            border-radius: 5px;
+            background-color: #2a2a44;
+            color: var(--text-light);
+            box-sizing: border-box;
+        }
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: var(--accent-blue);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .login-box button:hover {
+            background-color: #0099cc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <h1>Acceso a Tesis de Grado</h1>
+        <form id="login-form">
+            <select id="role" required>
+                <option value="">Selecciona tu Rol</option>
+                <option value="profesor">Profesor</option>
+                <option value="alumno">Alumno</option>
+            </select>
+            <input type="text" id="username" placeholder="Usuario" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+            <button type="submit">INGRESAR AL DASHBOARD</button>
+        </form>
+        <p style="color: var(--text-muted); font-size: 0.8em; margin-top: 20px;">
+            Demo: Profesor/eight2026, Alumno/tesis2026
+        </p>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const role = document.getElementById('role').value;
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            
+            let isAuthenticated = false;
+            
+            // Lógica de autenticación simple (demo)
+            if (role === 'profesor' && user === 'profesor' && pass === 'eight2026') {
+                isAuthenticated = true;
+            } else if (role === 'alumno' && user === 'alumno' && pass === 'tesis2026') {
+                isAuthenticated = true;
+            }
+
+            if (isAuthenticated) {
+                // Redirigir al dashboard
+                window.location.href = 'dashboard.html'; 
+            } else {
+                alert('Credenciales incorrectas. Intenta con las credenciales de demo.');
+            }
+        });
+    </script>
+
+</body>
+</html>
